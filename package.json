@@ -1,0 +1,16 @@
+{
+    "name": "cv-playground",
+    "version": "0.0.1",
+    "private": true,
+    "workspaces": [
+        "landmarkers/*"
+    ],
+    "devDependencies": {
+        "electron": "^39.2.7"
+    },
+    "dependencies": {
+        "@grpc/grpc-js": "^1.14.3",
+        "@grpc/proto-loader": "^0.8.0",
+        "@mediapipe/tasks-vision": "^0.10.22-rc.20250304"
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "name": "landmarker-web",
+    "version": "0.0.1",
+    "main": "main.js",
+    "type": "module",
+    "private": true,
+    "scripts": {
+        "start": "electron ."
+    },
+    "author": "Jane Doe",
+    "license": "MIT",
+    "devDependencies": {
+        "electron": "^39.2.7"
+    }
+}

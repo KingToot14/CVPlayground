@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package landmarker;
+
+service Landmarker {
+    rpc GetProcessId (Empty) returns (PIDStatus);
+    rpc Terminate (TerminateParams) returns (Status);
+
+    rpc SendMessage (SimpleMessage) returns (Status);
+    rpc ProcessVideo (SimpleMessage) returns (stream Landmark);
+}
+
+//#region State Messages
+message Empty {}
+
+message SimpleMessage {
+    string message = 1;
+}
+
+message Status {
+    bool success = 1;
+    string message = 2;
+}
+
+message PIDStatus {
+    bool success = 1;
+    int32 pid = 2;
+}
+
+message TerminateParams {
+    bool forceTerminate = 1;
+}
+
+//#endregion
+
+//#region Data
+message Landmark {
+    uint32 numHands = 1;
+    repeated float landmarks = 2 [packed=true];
+}
+
+//#endregion
